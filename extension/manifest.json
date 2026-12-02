@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Threadline",
   "short_name": "Threadline",
-  "version": "1.1.0",
+  "version": "2.1.0",
   "description": "A Claude toolkit 4 U: response modes, one-click Continue, chat forking, full export, message navigation and pixel cats.",
   "author": "Psypherion",
   "homepage_url": "https://psypherion.github.io/threadline/",
