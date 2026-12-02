@@ -33,8 +33,7 @@
       <p class="tag">A Claude toolkit 4 U</p>
       <p>A free, open-source Chrome extension for claude.ai. Choose how Claude answers, set up proper literature reviews, continue long tasks in one click, fork and export whole chats, jump around long conversations, and keep a few pixel cats for company.</p>
       <div class="buttons">
-        <!-- Replace href with the Chrome Web Store link once the listing is live, and remove aria-disabled. -->
-        <a class="btn primary" id="store-link" href="#install" aria-disabled="false">Add to Chrome</a>
+        <a class="btn primary" href="#install">Install for free</a>
         <a class="btn" href="https://github.com/psypherion/threadline">View on GitHub</a>
         <a class="btn" href="#modes">Read the guide</a>
         <a class="btn" href="donate.html">☕ Buy me a coffee</a>
@@ -59,16 +58,23 @@
     <section class="doc solo" id="install">
       <div class="text">
         <h2>Install</h2>
-        <h3>From the Chrome Web Store</h3>
-        <p>Click <b>Add to Chrome</b> on the Threadline listing, then pin it from the puzzle-piece menu in Chrome's toolbar so its icon is always one click away. Open or reload any claude.ai tab and you're set.</p>
-        <h3>From the source code</h3>
+        <p>Threadline isn't on the Chrome Web Store yet, so you install it from GitHub. It takes about a minute and you don't need to build anything.</p>
+        <h3>1. Download</h3>
+        <p><a class="btn primary" href="https://github.com/psypherion/threadline/releases/latest/download/threadline.zip">⬇ Download threadline.zip</a></p>
+        <p>This is always the latest release. You can also see every version on the <a href="https://github.com/psypherion/threadline/releases">Releases page</a>, or clone the repository and use its <code>extension</code> folder.</p>
+        <h3>2. Unzip it somewhere permanent</h3>
+        <p>Unzip it into a folder you'll keep, for example <code>Documents/threadline</code>. Chrome loads the extension from this folder every time it starts, so don't delete or move it afterwards.</p>
+        <h3>3. Load it in Chrome</h3>
         <ol>
-          <li>Download or clone <a href="https://github.com/psypherion/threadline">github.com/psypherion/threadline</a>.</li>
-          <li>Open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
-          <li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
+          <li>Open <code>chrome://extensions</code> in the address bar.</li>
+          <li>Switch on <b>Developer mode</b> (top right).</li>
+          <li>Click <b>Load unpacked</b> and choose the unzipped folder: the one that has <code>manifest.json</code> directly inside it.</li>
+          <li>Click the puzzle-piece icon in Chrome's toolbar and pin <b>Threadline</b>.</li>
           <li>Reload your claude.ai tabs.</li>
         </ol>
-        <p class="note">Threadline works in Chrome and other Chromium browsers (Edge, Brave, Arc, Opera) on Windows, macOS and Linux.</p>
+        <h3>Updating</h3>
+        <p>Download the new zip, unzip it over the same folder (replace the old files), then click the <b>↻ reload</b> arrow on Threadline's card in <code>chrome://extensions</code> and reload your claude.ai tabs. Your settings are kept. The popup's <b>Check for updates</b> link takes you to the latest release.</p>
+        <p class="note">Works in Chrome and other Chromium browsers (Edge, Brave, Arc, Opera) on Windows, macOS and Linux. A Chrome Web Store listing, with automatic updates, will come later.</p>
       </div>
     </section>
 
@@ -209,11 +215,15 @@
     <section class="doc solo" id="faq">
       <div class="text">
         <h2>Help and troubleshooting</h2>
+        <details><summary>"Manifest file is missing or unreadable"</summary><p>You chose a folder one level too high. Pick the folder that has <code>manifest.json</code> directly inside it (open the unzipped folder and look before clicking <b>Select</b>).</p></details>
+        <details><summary>Chrome warns about developer mode extensions</summary><p>Some Chrome versions show a reminder at startup for extensions loaded with <b>Load unpacked</b>. That's expected for anything installed outside the Web Store; close it or click <b>Keep</b>. Threadline's code is all on <a href="https://github.com/psypherion/threadline">GitHub</a> for you to read.</p></details>
+        <details><summary>Threadline disappeared after I moved or deleted the folder</summary><p>Chrome runs it from that folder. Unzip it again somewhere permanent and load it once more; your settings may need setting again.</p></details>
+        <details><summary>Why isn't it on the Chrome Web Store?</summary><p>Not yet. Listing it is planned; until then, GitHub is the only official place to get Threadline. Don't install copies from other sites.</p></details>
         <details><summary>The mode chips or the ⑂ Fork button don't appear</summary><p>Reload the claude.ai tab. After installing or updating Threadline, tabs that were already open need one reload.</p></details>
         <details><summary>A mode instruction didn't make it into my message</summary><p>Threadline shows a short note when that happens and sends your message unchanged. If it keeps happening, <a href="https://github.com/psypherion/threadline/issues/new?template=bug_report.md">report it</a>; claude.ai may have changed its message box.</p></details>
         <details><summary>A fork stopped partway</summary><p>Open the Fork panel in any chat and click <b>Resume unfinished fork</b>. If it keeps failing, use <b>Download bundle</b> and attach the files to a new chat yourself. The <b>Raw JSON</b> button saves data that helps with bug reports.</p></details>
         <details><summary>I don't get notifications</summary><p>Check that your operating system allows notifications from Chrome. On Windows: Settings → System → Notifications → Google Chrome. On a Mac: System Settings → Notifications → Google Chrome.</p></details>
-        <details><summary>The cats don't visit some tabs</summary><p>Chrome doesn't let extensions show anything on its own pages (<code>chrome://</code>, the Web Store) or on other extensions. Everywhere else, check that the permission was granted in the popup.</p></details>
+        <details><summary>The cats don't visit some tabs</summary><p>Chrome doesn't let extensions show anything on its own pages (<code>chrome://</code>, the new tab page, the Web Store) or on other extensions. Everywhere else, check that the permission was granted in the popup.</p></details>
         <details><summary>Something broke after claude.ai changed</summary><p>Threadline relies on how claude.ai's pages are built. When the site changes, a feature can stop working until an update. Please <a href="https://github.com/psypherion/threadline/issues/new?template=bug_report.md">open an issue</a>.</p></details>
       </div>
     </section>

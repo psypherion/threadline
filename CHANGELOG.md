@@ -2,7 +2,7 @@
 
 ## 1.0.0 (December 2026)
 
-First public release.
+First public release, installed from GitHub (Load unpacked). A Chrome Web Store listing will follow later.
 
 - **Modes:** Normal, Concise, Explanatory, Keep going, Code only, Plan first, Step by step, and custom modes, remembered per chat.
 - **Research mode:** years, fields, venues and databases (with your own additions); full literature-review protocol.

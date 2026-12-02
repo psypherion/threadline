@@ -11,6 +11,7 @@ self.CF_CONFIG = {
   FEATURE_URL: "https://github.com/psypherion/threadline/issues/new?template=feature_request.md",
   DONATE_URL: "https://psypherion.github.io/threadline/donate.html",
   UPI_ID: "delirious.physicist@oksbi",
+  RELEASES_URL: "https://github.com/psypherion/threadline/releases/latest",
   STORE_URL: "", // fill in with the Chrome Web Store link once the listing is live
   UNINSTALL_SURVEY_URL: "https://psypherion.github.io/threadline/goodbye.html",
 };

@@ -28,13 +28,15 @@ The [guide](https://psypherion.github.io/threadline/) walks through every featur
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+Threadline isn't on the Chrome Web Store yet. Install it from GitHub:
 
-**From source:**
-1. Clone this repository or download it as a zip.
-2. Open `chrome://extensions` and switch on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
-4. Reload your claude.ai tabs.
+1. Download **[threadline.zip](https://github.com/psypherion/threadline/releases/latest/download/threadline.zip)** (latest release), or clone this repository.
+2. Unzip it into a folder you'll keep. Chrome runs the extension from there, so don't delete or move it.
+3. Open `chrome://extensions` and switch on **Developer mode**.
+4. Click **Load unpacked** and choose the folder with `manifest.json` directly inside it (from a clone, that's `extension/`).
+5. Pin Threadline from the puzzle-piece menu and reload your claude.ai tabs.
+
+**Updating:** unzip the new release over the same folder, click **↻** on Threadline's card in `chrome://extensions`, and reload claude.ai. Your settings are kept.
 
 Works in Chrome and other Chromium browsers (Edge, Brave, Arc, Opera).
 
@@ -47,7 +49,7 @@ No servers, accounts, analytics or tracking. Your chats only travel between your
 ```
 extension/   the extension itself (load this folder in Chrome, or zip it for the store)
 docs/        the documentation site, served by GitHub Pages
-store/       Chrome Web Store listing text, screenshots and promo tile
+store/       Chrome Web Store listing material, kept for a future listing
 tests/       automated tests (Node + jsdom)
 tools/       screenshot tooling for the docs and the store
 ```
@@ -62,11 +64,15 @@ npm test
 
 The tests run the real extension scripts in simulated pages with fake claude.ai responses. To regenerate the screenshots, run `python3 tools/screenshots/shoot.py`, then `python3 tools/screenshots/store_images.py` (needs `pip install playwright pillow` and Chrome).
 
-To package for the Chrome Web Store, zip the **contents** of `extension/` so that `manifest.json` sits at the top of the zip:
+## Releasing
+
+Push a version tag and GitHub Actions builds `threadline.zip` from `extension/` and attaches it to a release:
 
 ```bash
-cd extension && zip -r ../threadline-store.zip . -x "*.DS_Store"
+git tag v1.0.0 && git push origin v1.0.0
 ```
+
+Bump `"version"` in `extension/manifest.json` first so it matches the tag. To build the zip by hand: `cd extension && zip -r ../threadline.zip . -x "*.DS_Store"`.
 
 ## Contributing
 

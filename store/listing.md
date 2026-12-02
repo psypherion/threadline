@@ -1,5 +1,7 @@
 # Chrome Web Store listing
 
+> **Not published yet.** Threadline is currently distributed through GitHub releases only. This file is kept ready for when the listing is made (one-time $5 developer fee).
+
 Copy these into the Chrome Web Store Developer Dashboard (https://chrome.google.com/webstore/devconsole).
 
 ## Package
@@ -18,6 +20,12 @@ Upload `threadline-1.0.0.zip` under **Package → Upload new package**.
 
 **Summary** (from the manifest, 119 characters):
 A Claude toolkit 4 U: response modes, one-click Continue, chat forking, full export, message navigation and pixel cats.
+
+**Short description** (347 characters, for listings capped near 350):
+
+```
+Threadline adds the small things claude.ai is missing: one-click reply modes, a full literature-review research mode, Continue from a notification button, chat forking that copies artifacts and uploads, full chat export to one zip, quick message navigation, and pixel cats that react to your chat. Free, open source (MIT), no accounts or tracking.
+```
 
 **Description:**
 

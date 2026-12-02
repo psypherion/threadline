@@ -298,7 +298,10 @@ wire(
 );
 wire("#contact", !!C.CONTACT_EMAIL, () => open(mail(`${C.PRODUCT_NAME}: hello`, diagnostics())), "");
 wire("#source", !!C.REPO_URL, () => open(C.REPO_URL), "");
-wire("#rate", !!C.STORE_URL, () => open(C.STORE_URL), "Available once Threadline is on the Chrome Web Store");
+wire("#updates", !!(C.RELEASES_URL || C.REPO_URL), () => open(C.RELEASES_URL || `${C.REPO_URL}/releases`), "");
+$("#updates").textContent = `Check for updates (you have ${manifest.version})`;
+$("#rate").hidden = !C.STORE_URL;
+wire("#rate", !!C.STORE_URL, () => open(C.STORE_URL), "");
 wire("#privacy", !!C.PRIVACY_URL, () => open(C.PRIVACY_URL), "");
 $("#dev").textContent = C.DEVELOPER_NAME || "Psypherion";
 $("#dev").addEventListener("click", (e) => {
