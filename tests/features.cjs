@@ -126,7 +126,7 @@ async function page(html, path = `/chat/${CONV}`, storage = {}) {
 
   // ---------- pet ----------
   const chatHTML = `<div data-testid="user-message">How do I compute conformal prediction intervals for my PINN with uncertainty estimates?</div><div class="font-claude-response">Use split conformal prediction: calibrate residuals of the PINN on held-out points to get coverage guarantees.</div>`;
-  w = await page(chatHTML, `/chat/${CONV}`, { cfPet: { enabled: true, facts: true, jokes: false, cat: "ginger50" } });
+  w = await page(chatHTML, `/chat/${CONV}`, { cfPet: { enabled: true, facts: true, chatFacts: false, jokes: false, cat: "ginger50" } });
   assert.ok(w.document.querySelector(".cf-pet canvas"), "pet on the page");
   const info = w.CF.pet.context();
   assert.equal(info.title, "Conformal PINN study");
@@ -148,7 +148,7 @@ async function page(html, path = `/chat/${CONV}`, storage = {}) {
   assert.match(w.document.querySelector(".cf-bubble").textContent, /^Fun fact: /);
 
   // jokes that fit the chat: stats + ml + research words -> a joke tagged with one of those
-  const wj = await page(chatHTML, `/chat/${CONV}`, { cfPet: { enabled: true, facts: false, jokes: true, cat: "pochi" } });
+  const wj = await page(chatHTML, `/chat/${CONV}`, { cfPet: { enabled: true, facts: false, chatFacts: false, jokes: true, cat: "pochi" } });
   const tags = wj.CF.pet.subjects(wj.CF.pet.context());
   assert.ok(tags.includes("stats") && tags.includes("ml"), tags.join(","));
   for (let i = 0; i < 6; i++) {

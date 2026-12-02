@@ -96,7 +96,8 @@
     }, 2500);
   };
   new MutationObserver((muts) => {
-    if (muts.every((m) => m.target.closest && m.target.closest(".cf-panel, .cf-cbar, .cf-fab"))) return;
+    // Changes inside Threadline's own UI aren't new replies.
+    if (muts.every((m) => m.target.closest && m.target.closest(".cf-panel, .cf-cbar, .cf-fab, .cf-count, .cf-count-tip, .cf-modes, .cf-rail, .cf-outline, .cf-pet, .cf-bubble, .cf-toast, .cf-pop"))) return;
     schedule();
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   setInterval(() => Date.now() - lastCheck > 30000 && check(), 30000);

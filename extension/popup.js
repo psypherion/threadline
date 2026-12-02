@@ -1,3 +1,8 @@
+// Use the last theme straight away so the popup doesn't flash dark, then confirm it below.
+try {
+  const t = localStorage.getItem("threadline-theme");
+  if (t) document.documentElement.dataset.theme = t;
+} catch (_) {}
 // Toolbar popup: this chat's mode and actions, Continue settings, account,
 // feedback links and uninstall.
 const C = self.CF_CONFIG || {};
@@ -147,13 +152,14 @@ const PK = "cfPet";
 const MAX_PETS = 4;
 chrome.storage.local.get(PK, (o) => {
   const saved = (o && o[PK]) || {};
-  const s = { enabled: false, facts: true, jokes: true, cats: ["ginger50"], talk: true, mood: "random", y: 8, source: "web", googleKey: "", googleCx: "", ...saved };
+  const s = { enabled: false, facts: true, chatFacts: true, jokes: true, cats: ["ginger50"], talk: true, mood: "random", y: 8, source: "web", googleKey: "", googleCx: "", ...saved };
   if (!Array.isArray(saved.cats) && saved.cat) s.cats = [saved.cat];
   s.cats = s.cats.filter((id) => CF.pets[id]).slice(0, MAX_PETS);
   if (!s.cats.length) s.cats = ["ginger50"];
 
   const on = $("#p-on");
   const facts = $("#p-facts");
+  const chatFacts = $("#p-chatfacts");
   const jokes = $("#p-jokes");
   const talk = $("#p-talk");
   const mood = $("#p-mood");
@@ -165,7 +171,7 @@ chrome.storage.local.get(PK, (o) => {
 
   const save = () => {
     Object.assign(s, {
-      enabled: on.checked, facts: facts.checked, jokes: jokes.checked, talk: talk.checked, mood: mood.value,
+      enabled: on.checked, facts: facts.checked, chatFacts: chatFacts.checked, jokes: jokes.checked, talk: talk.checked, mood: mood.value,
       source: source.value, googleKey: key.value.trim(), googleCx: cx.value.trim(),
     });
     show();
@@ -208,6 +214,7 @@ chrome.storage.local.get(PK, (o) => {
 
   on.checked = s.enabled;
   facts.checked = s.facts;
+  chatFacts.checked = s.chatFacts;
   jokes.checked = s.jokes;
   talk.checked = s.talk;
   mood.value = s.mood;
@@ -216,7 +223,7 @@ chrome.storage.local.get(PK, (o) => {
   cx.value = s.googleCx;
   drawCats();
   show();
-  [on, facts, jokes, talk, mood, source].forEach((n) => n.addEventListener("change", save));
+  [on, facts, chatFacts, jokes, talk, mood, source].forEach((n) => n.addEventListener("change", save));
   [key, cx].forEach((n) => n.addEventListener("change", save));
 });
 
@@ -252,6 +259,45 @@ chrome.storage.local.get("cfNav", (o) => {
   const on = $("#n-on");
   on.checked = !(o && o.cfNav && o.cfNav.enabled === false);
   on.addEventListener("change", () => chrome.storage.local.set({ cfNav: { enabled: on.checked } }));
+});
+
+// ---------- token counter ----------
+chrome.storage.local.get("cfCount", (o) => {
+  const k = { enabled: true, context: 200000, ...((o && o.cfCount) || {}) };
+  const on = $("#k-on");
+  const ctx = $("#k-ctx");
+  on.checked = k.enabled;
+  if (![...ctx.options].some((x) => Number(x.value) === Number(k.context))) ctx.append(el("option", { value: String(k.context), textContent: `${Math.round(k.context / 1000)}k` }));
+  ctx.value = String(k.context);
+  const show = () => (ctx.closest(".row").style.opacity = on.checked ? "1" : ".5");
+  show();
+  const save = () => {
+    show();
+    chrome.storage.local.set({ cfCount: { enabled: on.checked, context: Number(ctx.value) } });
+  };
+  on.addEventListener("change", save);
+  ctx.addEventListener("change", save);
+});
+
+// ---------- theme ----------
+// "Auto" matches the claude.ai page you last had open, or the system if none.
+function applyTheme(pref, page) {
+  const sys = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  const t = pref === "light" || pref === "dark" ? pref : page || sys;
+  document.documentElement.dataset.theme = t;
+  try {
+    localStorage.setItem("threadline-theme", t);
+  } catch (_) {}
+}
+chrome.storage.local.get(["cfTheme", "cfPageTheme"], (o) => {
+  const pref = (o.cfTheme && o.cfTheme.theme) || "auto";
+  const sel = $("#f-theme");
+  sel.value = pref;
+  applyTheme(pref, o.cfPageTheme);
+  sel.addEventListener("change", () => {
+    chrome.storage.local.set({ cfTheme: { theme: sel.value } });
+    chrome.storage.local.get("cfPageTheme", (p) => applyTheme(sel.value, p.cfPageTheme));
+  });
 });
 
 // ---------- look ----------

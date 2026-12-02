@@ -26,7 +26,8 @@
     <h2>Pet</h2>
     <label class="switch"><span>Pet mode</span><input type="checkbox" id="p-on"><i></i></label>
     <div id="pet-opts">
-      <label class="switch"><span>Facts about the chat's topic</span><input type="checkbox" id="p-facts"><i></i></label>
+      <label class="switch"><span>Facts about this chat</span><input type="checkbox" id="p-chatfacts"><i></i></label>
+      <label class="switch"><span>Facts from the web on its topics</span><input type="checkbox" id="p-facts"><i></i></label>
       <label class="switch"><span>Jokes</span><input type="checkbox" id="p-jokes"><i></i></label>
       <div class="ms">
         <button id="p-cats-btn" class="ms-btn" type="button"></button>
@@ -82,7 +83,27 @@
   </section>
 
   <section class="card">
+    <h2>Token counter</h2>
+    <label class="switch"><span>Show tokens above the message box</span><input type="checkbox" id="k-on"><i></i></label>
+    <div class="row"><span class="grow">Context window</span>
+      <select id="k-ctx" class="small">
+        <option value="200000">200k (standard)</option>
+        <option value="500000">500k (Enterprise)</option>
+        <option value="1000000">1M (long context)</option>
+      </select>
+    </div>
+    <p class="hint">Estimates for your draft and the whole chat, including files and tool results. The bar turns amber at 70% and red at 90%.</p>
+  </section>
+
+  <section class="card">
     <h2>Look</h2>
+    <div class="row"><span class="grow">Theme</span>
+      <select id="f-theme" class="small">
+        <option value="auto">Auto (match claude.ai)</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </div>
     <div class="row"><span class="grow">Font</span>
       <select id="f-font" class="small">
         <option value="normal">Normal</option>
@@ -118,7 +139,7 @@
   <footer>
     <div class="about">
       <span>Free and open source (MIT) · by <a id="dev" href="#">Psypherion</a></span>
-      <span class="privacy">Runs on claude.ai. Nothing is collected. With pet facts on, petting a cat sends the chat's title and a few keywords (never the conversation) to DuckDuckGo and Wikipedia, or Google if you chose it.</span>
+      <span class="privacy">Runs on claude.ai. Nothing is collected. Token counts and facts about the chat are worked out here. With web facts on, petting a cat sends the chat's title or a keyword (never the conversation) to DuckDuckGo and Wikipedia, or Google if you chose it.</span>
     </div>
     <div class="row">
       <button id="privacy" class="link small">Privacy</button>

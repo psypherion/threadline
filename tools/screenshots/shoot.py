@@ -129,12 +129,35 @@ def main():
         page.wait_for_timeout(1900)
         shot(page, "pets")
 
+        # 6b. Token counter with its breakdown open
+        open_chat(page, "counter")
+        page.evaluate("""() => {
+          const b = document.querySelector('.ProseMirror');
+          b.textContent = 'Can you turn the revision sheet into twenty flashcards, each with a short question on the front and a two-line answer on the back? Keep the wording simple.';
+          b.dispatchEvent(new Event('input', { bubbles: true }));
+        }""")
+        page.wait_for_timeout(1300)
+        page.hover(".cf-count")
+        page.wait_for_timeout(400)
+        shot(page, "counter")
+
+        # 6c. Light theme, with a cat telling a fact about this chat
+        open_chat(page, "light")
+        page.wait_for_timeout(1300)
+        page.evaluate("""() => {
+          const P = CF.pet.pets();
+          P.forEach((p, i) => { p.x = [40, 150][i]; p.y = p.floor = 6; p.target = null; p.state = 'idle'; p.until = Infinity; p.busy = false; p.dir = 1; });
+          P[0].petIt();
+        }""")
+        page.wait_for_timeout(900)
+        shot(page, "light")
+
         # 7. Popup
         popup = ctx.new_page()
         popup.set_viewport_size({"width": 380, "height": 1500})
         popup.add_init_script("""
           window.chrome = {
-            runtime: { getManifest: () => ({ name: 'Threadline', version: '1.0.0' }), lastError: null },
+            runtime: { getManifest: () => ({ name: 'Threadline', version: '%s' })""" % manifest["version"] + """, lastError: null },
             tabs: { query: (q, cb) => cb([{ id: 1, url: 'https://claude.ai/chat/x' }]),
                     sendMessage: (i, m, cb) => cb(m.type === 'cf-state' ? { onChat: true, mode: 'concise', modes: [{ id: 'concise', label: 'Concise' }] } : { ok: true }),
                     create() {}, reload() {} },
@@ -145,6 +168,7 @@ def main():
             management: { uninstallSelf() {} },
           };
         """)
+        popup.emulate_media(color_scheme="dark")
         popup.goto(f"http://127.0.0.1:{PORT}/extension/popup.html")
         popup.add_style_tag(content=".switch i, .switch i::after { transition: none !important; } body { height: auto; }")
         popup.wait_for_timeout(500)

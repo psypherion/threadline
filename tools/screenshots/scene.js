@@ -25,10 +25,14 @@
   }
 
   const store = {
-    cfModes: { custom: [], byChat: { [CONV]: scene === "modes" ? "concise" : "normal" }, research: {}, after: {}, lists: {} },
+    cfModes: { custom: [], byChat: { [CONV]: scene === "modes" || scene === "light" ? "concise" : "normal" }, research: {}, after: {}, lists: {} },
     cfContinue: { enabled: true, notify: true, text: "Continue" },
     cfNav: { enabled: true },
-    cfPet: scene === "pets"
+    cfCount: { enabled: true, context: 200000 },
+    cfTheme: { theme: "auto" },
+    cfPet: scene === "light"
+      ? { enabled: true, cats: ["mochi", "orange"], talk: false, mood: "lazy", facts: false, chatFacts: true, jokes: false, y: 10 }
+      : scene === "pets"
       ? { enabled: true, cats: ["ginger50", "orange", "vampire"], talk: true, mood: "curious", facts: true, jokes: true, y: 10 }
       : { enabled: false },
   };
@@ -75,6 +79,7 @@
       onChanged: { addListener() {} },
     },
   };
+  if (scene === "light") document.body.classList.add("light");
   window.__scene = scene;
   history.replaceState(null, "", `/chat/${CONV}`);
 })();

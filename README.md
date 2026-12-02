@@ -21,8 +21,10 @@ A free, open-source Chrome extension for claude.ai.</p>
 - **Navigation:** top, bottom, previous, next, and a searchable list of every message, with keyboard shortcuts.
 - **Fork a chat:** copy a chat, with its artifacts and uploads, into a new one and keep going in both.
 - **Download everything:** transcript, uploads, Claude's files, artifacts and code blocks in one zip, sorted into folders.
-- **Pixel cats:** up to four cats with moods. They nap, chase your cursor, watch Claude write, chat in meows, and share facts about your chat.
+- **Token counter:** how many tokens your draft is and how much of the context window the chat uses, with a breakdown and a warning at 70% and 90%.
+- **Pixel cats:** up to four cats with moods. They nap, chase your cursor, watch Claude write, chat in meows, and tell you facts about your chat: its own numbers (messages, words, code, longest reply) and web facts on its topics.
 - **Task done:** a notification, and optionally your cats on whatever tab you're on, when a long reply finishes.
+- **Light or dark:** Threadline's look follows claude.ai, or fix it to light or dark; three fonts to choose from.
 
 The [guide](https://psypherion.github.io/threadline/) walks through every feature with screenshots.
 
@@ -69,7 +71,7 @@ The tests run the real extension scripts in simulated pages with fake claude.ai 
 Push a version tag and GitHub Actions builds `threadline.zip` from `extension/` and attaches it to a release:
 
 ```bash
-git tag v1.0.0 && git push origin v1.0.0
+git tag v1.1.0 && git push origin v1.1.0
 ```
 
 Bump `"version"` in `extension/manifest.json` first so it matches the tag. To build the zip by hand: `cd extension && zip -r ../threadline.zip . -x "*.DS_Store"`.

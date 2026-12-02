@@ -10,6 +10,7 @@ const suites = [
   ["features.cjs", "export, navigation, pets, moods, facts", [ext]],
   ["v24.cjs", "menus, roster, task done, cat visits, keyless search", [ext]],
   ["font.cjs", "font choice (Normal, Times, Typewriter)", [ext]],
+  ["v11.cjs", "token counter, light and dark theme, facts about this chat", [ext]],
 ];
 let failed = 0;
 for (const [file, what, args] of suites) {

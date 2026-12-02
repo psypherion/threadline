@@ -141,8 +141,14 @@
     }
     if (!bar.isConnected) document.body.append(bar);
     // Right-aligned over the message box, clear of Claude's + menu on the left.
+    // Leave room on the left for the token counter when it's showing.
+    const cnt = document.querySelector(".cf-count");
+    const shown = cnt && cnt.isConnected && cnt.style.display !== "none";
+    // Only share the row if every chip still fits; otherwise the counter goes on a row above.
     bar.style.maxWidth = `${Math.round(frame.width)}px`;
-    bar.style.left = `${Math.round(Math.max(frame.left, frame.right - bar.offsetWidth))}px`;
+    const reserve = shown && bar.scrollWidth + cnt.offsetWidth + 10 <= frame.width ? cnt.offsetWidth + 10 : 0;
+    bar.style.maxWidth = `${Math.round(frame.width - reserve)}px`;
+    bar.style.left = `${Math.round(Math.max(frame.left + reserve, frame.right - bar.offsetWidth))}px`;
     bar.style.top = `${Math.round(frame.top - bar.offsetHeight - 8)}px`;
     if (pop) {
       pop.style.left = `${Math.round(Math.max(frame.left, frame.right - (pop.offsetWidth || 360)))}px`;

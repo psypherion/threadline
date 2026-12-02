@@ -51,8 +51,10 @@
       <div class="card"><span class="ic">🧭</span><h3>Navigation</h3><p>Top, bottom, previous, next, or jump to any message from a searchable list.</p></div>
       <div class="card"><span class="ic">⑂</span><h3>Fork a chat</h3><p>Copy a chat, with its artifacts and uploads, into a new one and carry on in both.</p></div>
       <div class="card"><span class="ic">📦</span><h3>Download everything</h3><p>Transcript, uploads, Claude's files, artifacts and code blocks, sorted into folders.</p></div>
-      <div class="card"><span class="ic">🐈</span><h3>Pixel cats</h3><p>Up to four cats with moods. They chase your cursor, chat in meows and share facts.</p></div>
+      <div class="card"><span class="ic">🔢</span><h3>Token counter</h3><p>How long your message is, and how much of the context window the chat already uses.</p></div>
+      <div class="card"><span class="ic">🐈</span><h3>Pixel cats</h3><p>Up to four cats with moods. They chase your cursor, chat in meows and tell you facts about your chat.</p></div>
       <div class="card"><span class="ic">✅</span><h3>Task done</h3><p>A notification, and your cats come to whatever tab you're on, when a long reply ends.</p></div>
+      <div class="card"><span class="ic">🌗</span><h3>Light or dark</h3><p>Threadline's look follows claude.ai, or pick light or dark yourself, plus three fonts.</p></div>
     </div>
 
     <section class="doc solo" id="install">
@@ -134,7 +136,22 @@
       <img src="assets/shots/outline.png" alt="The message list open beside the chat">
     </section>
 
-    <section class="doc" id="fork">
+    <section class="doc" id="counter">
+      <div class="text">
+        <h2>Token counter</h2>
+        <p>A small pill above the message box shows two things: <b>✎</b> how many tokens the message you're typing is, and how much of the context window the chat will use once you send it, for example <code>✎ 44 · 12k / 200k</code>.</p>
+        <p>The bar under it is green, turns <b>amber at 70%</b> and <b>red at 90%</b>. Hover or click the pill for the breakdown: your draft's characters and words, your messages, Claude's replies, tool results, and files and images.</p>
+        <ul>
+          <li>The chat's total comes from claude.ai's own copy of the conversation, so text from uploaded files and tool results counts too. Earlier "thinking" doesn't, because Claude drops it from later turns.</li>
+          <li>Once a chat passes 70%, the breakdown offers <b>⑂ Fork into a fresh chat</b> so you can carry on without hitting the limit.</li>
+          <li>Pick your context window in the popup: 200k (the standard), 500k or 1M.</li>
+        </ul>
+        <p class="note">These are estimates. Claude's tokenizer isn't public, so counts can be off by about 15%; images are counted at a typical 1,600 tokens each, and files claude.ai doesn't share the text of aren't counted.</p>
+      </div>
+      <img src="assets/shots/counter.png" alt="The token counter pill above the message box, with its breakdown open">
+    </section>
+
+    <section class="doc flip" id="fork">
       <div class="text">
         <h2>Fork a chat</h2>
         <p>Click <b>⑂ Fork</b> (bottom right) or <b>Fork this chat</b> in the toolbar popup. Pick the fork point (the whole chat, or up to any of Claude's replies) and what to include.</p>
@@ -171,7 +188,13 @@
         <ul>
           <li><b>Moods</b> change at random, or set one for all: <i>lazy</i> cats nap, <i>playful</i> ones chase your cursor, <i>curious</i> ones walk over to watch Claude write.</li>
           <li>Cats that end up side by side <b>chat in meows</b>, with length and wording set by mood. Two playful cats may end in a chase.</li>
-          <li><b>Click a cat</b> to pet it. It tells you a fact about your chat's topic (from DuckDuckGo and Wikipedia, no setup) or a joke that fits it.</li>
+          <li><b>Click a cat</b> to pet it. It takes turns between:
+            <ul>
+              <li><b>Facts about this chat</b>, worked out on your computer: how many messages and words, the longest reply, how long it would take to read, the code languages Claude used, how many questions you asked, the word that comes up most, and how much of the context window it fills.</li>
+              <li><b>Facts from the web</b> on what the chat is about (DuckDuckGo and Wikipedia, no setup). Each time it picks a different topic from the chat, alternating between the chat's title and its main keywords.</li>
+              <li><b>Jokes</b> that fit the chat's subject.</li>
+            </ul>
+            Switch each one on or off in the popup.</li>
           <li><b>Drag</b> a cat anywhere; it remembers the height.</li>
         </ul>
         <p>Choose from 18 cats: Ginger, Orange cat and Witch cat move around; Mochi, Pochi, Tabby, Vampire cat and Spooky box cat stay put; five napping cats and four sleepy kittens are always asleep.</p>
@@ -196,6 +219,9 @@
           <li><b>This chat:</b> switch its mode, fork it, open Research, download everything.</li>
           <li><b>Pet:</b> cats, moods, chatter, facts and jokes.</li>
           <li><b>When Claude finishes</b>, <b>Continue helper</b> and <b>Navigation</b> switches.</li>
+          <li><b>Token counter:</b> on or off, and your context window size.</li>
+          <li><b>Look:</b> light, dark or automatic theme, and the font.</li>
+          <li><b>Buy me a coffee:</b> the donate page, or copy the UPI ID.</li>
           <li><b>Help and feedback:</b> this guide, feature requests, problem reports, email, source code.</li>
         </ul>
         <p>A green <b>Active</b> badge means Threadline is running in the current tab. If it says <b>Reload needed</b>, reload the tab once.</p>
@@ -203,11 +229,23 @@
       <img class="tall" src="assets/shots/popup.png" alt="Threadline's toolbar popup">
     </section>
 
+    <section class="doc" id="look">
+      <div class="text">
+        <h2>Light, dark and fonts</h2>
+        <p>Under <b>Look</b> in the popup:</p>
+        <ul>
+          <li><b>Theme: Auto</b> follows the claude.ai page itself, even when it doesn't match your system setting. <b>Dark</b> and <b>Light</b> keep Threadline that way whatever claude.ai does. The chips, rail, panels, counter, cats' speech bubbles, visiting cats and the popup all switch together.</li>
+          <li><b>Font:</b> Normal, Times New Roman or Typewriter for Threadline's own text. Switch on <b>Use it for the chat text too</b> to change the messages as well (code stays monospaced).</li>
+        </ul>
+      </div>
+      <img src="assets/shots/light.png" alt="Threadline in its light theme, with a cat telling a fact about the chat">
+    </section>
+
     <section class="doc solo" id="privacy">
       <div class="text">
         <h2>Privacy</h2>
         <p>Threadline has no servers, no accounts, no analytics and no tracking. Your chats stay between you and claude.ai. Settings are kept in your browser.</p>
-        <p>The only outside requests are the pet's facts (when you pet a cat, with facts on): the chat's title and a few keywords go to DuckDuckGo and Wikipedia, or to Google if you added your own key. The conversation itself is never sent.</p>
+        <p>The token counter and the cats' facts about your chat are worked out in your browser. The only outside requests are web facts (when you pet a cat, with web facts on): the chat's title or one keyword goes to DuckDuckGo and Wikipedia, or to Google if you added your own key. The conversation itself is never sent.</p>
         <p>Read the full <a href="privacy.html">privacy policy</a>.</p>
       </div>
     </section>
@@ -224,6 +262,8 @@
         <details><summary>A fork stopped partway</summary><p>Open the Fork panel in any chat and click <b>Resume unfinished fork</b>. If it keeps failing, use <b>Download bundle</b> and attach the files to a new chat yourself. The <b>Raw JSON</b> button saves data that helps with bug reports.</p></details>
         <details><summary>I don't get notifications</summary><p>Check that your operating system allows notifications from Chrome. On Windows: Settings → System → Notifications → Google Chrome. On a Mac: System Settings → Notifications → Google Chrome.</p></details>
         <details><summary>The cats don't visit some tabs</summary><p>Chrome doesn't let extensions show anything on its own pages (<code>chrome://</code>, the new tab page, the Web Store) or on other extensions. Everywhere else, check that the permission was granted in the popup.</p></details>
+        <details><summary>The token count doesn't match what Claude says</summary><p>It's an estimate made in your browser; Claude's exact tokenizer isn't public. Expect it within about 15% for ordinary text and code. Images count as about 1,600 tokens each, and some files (like PDFs whose text claude.ai doesn't share) can't be counted at all; the breakdown says when that happens.</p></details>
+        <details><summary>Threadline's colours don't match claude.ai</summary><p>Set <b>Theme</b> to <b>Auto</b> in the popup. If claude.ai has just switched theme, Threadline follows within a few seconds. You can also fix it to <b>Light</b> or <b>Dark</b>.</p></details>
         <details><summary>Something broke after claude.ai changed</summary><p>Threadline relies on how claude.ai's pages are built. When the site changes, a feature can stop working until an update. Please <a href="https://github.com/psypherion/threadline/issues/new?template=bug_report.md">open an issue</a>.</p></details>
       </div>
     </section>

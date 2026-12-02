@@ -53,6 +53,12 @@ One zip with the transcript, your uploads, Claude's files, artifacts and every c
 PIXEL CATS
 Up to four cats with moods. They nap, chase your cursor, walk over to watch Claude write, chat with each other in meows, and tell you facts about your chat or a fitting joke when you pet them.
 
+TOKEN COUNTER
+See how many tokens your message is and how much of the context window the chat already uses, with a breakdown and warnings at 70% and 90%.
+
+LIGHT OR DARK
+Threadline's look follows claude.ai, or fix it to light or dark. Three fonts to choose from.
+
 TASK DONE
 When a long reply finishes while you're elsewhere, you get a notification, and if you like, your cats come to whatever tab you're on to tell you.
 
@@ -96,7 +102,7 @@ Threadline adds productivity tools to claude.ai: response modes, a research setu
 | `notifications` | Shows "task done" and "Claude is asking to continue" notifications, with buttons to continue or open the chat. |
 | `scripting` | Only used when the user switches on "A cat comes to tell me on the tab I'm on": after a long Claude task finishes, it shows the user's pet cats on the active tab in an isolated shadow root. It doesn't read or change the page. |
 | Host `https://claude.ai/*` | Runs the extension's features on claude.ai, using the user's own session. |
-| Host `https://en.wikipedia.org/*`, `https://api.duckduckgo.com/*` | Looks up a short fact about the chat's topic when the user pets a cat with "facts" switched on. |
+| Host `https://en.wikipedia.org/*`, `https://api.duckduckgo.com/*` | Looks up a short fact about one of the chat's topics when the user pets a cat with "Facts from the web" switched on. |
 | Host `https://www.googleapis.com/*` | Optional alternative for pet facts, only when the user enters their own Google Programmable Search API key. |
 | Optional host `<all_urls>` | Requested at runtime only when the user switches on cat visits to other tabs, so the cats can appear on the tab the user is viewing. Never granted by default. |
 

@@ -12,7 +12,7 @@
 // or a joke that fits it.
 (() => {
   const KEY = "cfPet";
-  const DEFAULTS = { enabled: false, facts: true, jokes: true, cats: ["ginger50"], talk: true, mood: "random", source: "web", y: 8 };
+  const DEFAULTS = { enabled: false, facts: true, chatFacts: true, jokes: true, cats: ["ginger50"], talk: true, mood: "random", source: "web", y: 8 };
   const MAX = 4;
   const MOODS = ["lazy", "playful", "curious"];
   const lines = CF.petlines;
@@ -587,8 +587,13 @@
   function context() {
     let title = document.title.replace(/\s*[-–|]\s*Claude\s*$/i, "").replace(/^Fork of\s+/i, "").replace(/\s*\((fork|importing)\)\s*$/i, "").trim();
     if (!title || /^(claude|new chat|untitled)/i.test(title) || !/^\/chat\//.test(location.pathname)) title = null;
+    // The whole chat counts, with the last few messages counted twice.
     let recent = "";
-    if (CF.nav) recent = CF.nav.messages().slice(-4).map((m) => (m.el.innerText || m.el.textContent || "").slice(0, 2000)).join(" ");
+    if (CF.nav) {
+      const list = CF.nav.messages();
+      const text = (m) => (m.el.innerText || m.el.textContent || "").slice(0, 2000);
+      recent = list.slice(-30).map(text).join(" ") + " " + list.slice(-4).map(text).join(" ");
+    }
     const kw = keywords(`${title || ""} ${title || ""} ${recent}`);
     return title || kw.length ? { title, keywords: kw } : null;
   }
@@ -602,29 +607,59 @@
 
   let lastFactAt = 0;
   let turn = 0;
+  let webTurn = 0;
+
+  // A fact worked out from this chat itself (no network).
+  function chatFact() {
+    if (!CF.chatfacts || !CF.nav) return null;
+    const f = CF.chatfacts.pick(CF.nav.messages(), {
+      stop: STOP,
+      stats: CF.counter && CF.counter.last,
+      context: CF.counter && CF.counter.context ? CF.counter.context() : 200000,
+    });
+    return f ? { text: f } : null;
+  }
+
+  // A fact from the web about what this chat is about. Turns alternate between
+  // the chat's title and its main keywords, so you hear about different topics.
+  async function webFact(info) {
+    if (!info || Date.now() - lastFactAt < 2500) return null;
+    lastFactAt = Date.now();
+    const kws = info.keywords.slice(0, 3);
+    const focus = webTurn++ % 2 === 1 || !info.title ? kws[(webTurn >> 1) % Math.max(1, kws.length)] : null;
+    const f = await new Promise((res) => {
+      try {
+        chrome.runtime.sendMessage({ type: "cf-fact", title: info.title, keywords: info.keywords, focus }, (r) => res(chrome.runtime.lastError ? null : r));
+      } catch (_) {
+        res(null);
+      }
+    });
+    if (!f || !f.text) return null;
+    const lead = focus ? `On “${focus}” from this chat: ` : "";
+    return { text: lead + f.text, link: f.url ? { url: f.url, label: `Source: ${f.source}${f.title ? `, ${f.title}` : ""}` } : null };
+  }
+
+  function joke(info) {
+    const tags = subjects(info);
+    const fit = lines.jokes.filter((j) => j.tags.some((t) => tags.includes(t)));
+    return { text: pick(fit.length ? fit : lines.jokes).t };
+  }
+
   async function line() {
     const info = context();
-    const wantFact = s.facts && (!s.jokes || turn++ % 2 === 0);
-    if (wantFact) {
-      if (info && Date.now() - lastFactAt > 2500) {
-        lastFactAt = Date.now();
-        const f = await new Promise((res) => {
-          try {
-            chrome.runtime.sendMessage({ type: "cf-fact", title: info.title, keywords: info.keywords }, (r) => res(chrome.runtime.lastError ? null : r));
-          } catch (_) {
-            res(null);
-          }
-        });
-        if (f && f.text) return { text: f.text, link: f.url ? { url: f.url, label: `Source: ${f.source}${f.title ? `, ${f.title}` : ""}` } : null };
-      }
-      return { text: "Fun fact: " + pick(lines.facts) };
+    const kinds = [];
+    if (s.chatFacts) kinds.push("chat");
+    if (s.facts) kinds.push("web");
+    if (s.jokes) kinds.push("joke");
+    if (!kinds.length) return { text: pick(lines.purrs) };
+    // Take the next kind in turn; if it has nothing to say, try the others.
+    const start = turn++;
+    for (let i = 0; i < kinds.length; i++) {
+      const k = kinds[(start + i) % kinds.length];
+      const out = k === "chat" ? chatFact() : k === "web" ? await webFact(info) : joke(info);
+      if (out) return out;
     }
-    if (s.jokes) {
-      const tags = subjects(info);
-      const fit = lines.jokes.filter((j) => j.tags.some((t) => tags.includes(t)));
-      return { text: pick(fit.length ? fit : lines.jokes).t };
-    }
-    return { text: pick(lines.purrs) };
+    return s.facts ? { text: "Fun fact: " + pick(lines.facts) } : { text: pick(lines.purrs) };
   }
 
   // ---------- loop and settings ----------

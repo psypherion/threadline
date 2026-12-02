@@ -14,9 +14,9 @@ Threadline is a free, open-source browser extension made by Psypherion. This pol
 
 | Data | Why | Where it goes |
 |---|---|---|
-| Your claude.ai chats, artifacts and uploads | To add mode instructions, offer Continue, navigate, fork and export chats | Read and sent only between your browser and claude.ai, using your own signed-in session, exactly as the site does. Exports are saved to your computer. |
-| Settings (modes, pets, switches) and an unfinished fork's progress | So your choices and an interrupted fork survive a reload | Stored in your browser (`chrome.storage.local`). Removed when you uninstall. |
-| The chat's title and a few keywords from recent messages | Only when you pet a cat with "Facts about the chat's topic" switched on | Sent to DuckDuckGo's Instant Answer API and Wikipedia's API, or to Google's Programmable Search API if you chose Google and entered your own key. The conversation itself is never sent. |
+| Your claude.ai chats, artifacts and uploads | To add mode instructions, offer Continue, navigate, count tokens, fork and export chats, and work out the cats' facts about the chat | Read and sent only between your browser and claude.ai, using your own signed-in session, exactly as the site does. Exports are saved to your computer. |
+| Settings (modes, pets, switches, theme, font, context size) and an unfinished fork's progress | So your choices and an interrupted fork survive a reload | Stored in your browser (`chrome.storage.local`). Removed when you uninstall. |
+| The chat's title and a few keywords from recent messages | Only when you pet a cat with "Facts from the web on its topics" switched on | Sent to DuckDuckGo's Instant Answer API and Wikipedia's API, or to Google's Programmable Search API if you chose Google and entered your own key. The conversation itself is never sent. |
 | Your Google API key and search engine ID (optional) | To use Google for pet facts | Stored in your browser and sent only to Google's API. |
 
 ## Permissions

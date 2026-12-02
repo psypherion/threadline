@@ -142,3 +142,44 @@ body.font-times :is(button, select, input, textarea), body.font-typewriter :is(b
 #f-font option[value="times"] { font-family: "Times New Roman", Times, serif; }
 #f-font option[value="typewriter"] { font-family: "American Typewriter", "Courier New", monospace; }
 .coffee { border-color: rgba(196, 155, 240, 0.45); background: linear-gradient(160deg, rgba(196, 155, 240, 0.16), rgba(255, 255, 255, 0.03)); }
+
+/* ---------- light theme ---------- */
+html[data-theme="light"] {
+  --glass: rgba(70, 45, 110, 0.04);
+  --glass-strong: rgba(255, 255, 255, 0.7);
+  --glass-line: rgba(70, 45, 110, 0.14);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --on: #16a34a;
+  --off: #dc2626;
+  --bg: #f6f2fb;
+  --card: #ffffff;
+  --line: #e4dcef;
+  --text: #241d2e;
+  --muted: #6f6580;
+  --accent: #7a4fc4;
+  --accent-2: #a77ee8;
+  --danger: #d23b3b;
+  color-scheme: light;
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(160px 160px at 12% 4%, rgba(196, 155, 240, 0.35), transparent 70%),
+    radial-gradient(200px 180px at 100% 38%, rgba(167, 126, 232, 0.2), transparent 70%),
+    radial-gradient(220px 200px at 0% 92%, rgba(212, 172, 243, 0.25), transparent 70%),
+    var(--bg);
+}
+html[data-theme="light"] .card { background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6)); box-shadow: var(--glass-hi), 0 6px 18px rgba(70, 45, 110, 0.1); }
+html[data-theme="light"] .coffee { background: linear-gradient(160deg, rgba(196, 155, 240, 0.22), rgba(255, 255, 255, 0.7)); }
+html[data-theme="light"] select option { background: #fff; color: var(--text); }
+html[data-theme="light"] .link { border-bottom-color: rgba(70, 45, 110, 0.09) !important; }
+html[data-theme="light"] .link:disabled { color: #b0a7bd; }
+html[data-theme="light"] .ms-panel { background: rgba(70, 45, 110, 0.04); }
+html[data-theme="light"] .privacy { color: #8c829c; }
+html[data-theme="light"] .toast { background: rgba(255, 255, 255, 0.92); color: var(--text); box-shadow: 0 6px 18px rgba(70, 45, 110, 0.15); }
+html[data-theme="light"] .status.live { background: rgba(22, 163, 74, 0.1); border-color: rgba(22, 163, 74, 0.35); }
+html[data-theme="light"] .status.off { background: rgba(220, 38, 38, 0.08); border-color: rgba(220, 38, 38, 0.3); }
+html[data-theme="light"] .switch i { background: rgba(220, 38, 38, 0.12); border-color: rgba(220, 38, 38, 0.35); }
+html[data-theme="light"] .switch input:checked + i { background: rgba(22, 163, 74, 0.15); border-color: rgba(22, 163, 74, 0.45); }
+html[data-theme="light"] .switch input:checked + i::after { box-shadow: 0 0 6px rgba(22, 163, 74, 0.5); }
+html[data-theme="light"] .status.live::before { box-shadow: 0 0 6px var(--on); }
+.link[hidden] { display: none; }

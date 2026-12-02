@@ -174,8 +174,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
     const { cfPet } = await chrome.storage.local.get("cfPet");
     const cfg = cfPet || {};
     let fact = null;
-    const queries = [title, kw.slice(0, 3).join(" "), kw.slice(0, 2).join(" "), kw[0]];
-    if (cfg.source === "google") fact = await googleFact(title || kw.slice(0, 3).join(" "), cfg.googleKey, cfg.googleCx, kw).catch(() => null);
+    const focus = msg.focus ? String(msg.focus).slice(0, 60) : "";
+    const queries = focus ? [focus, `${focus} ${kw.filter((k) => k !== focus)[0] || ""}`.trim(), title] : [title, kw.slice(0, 3).join(" "), kw.slice(0, 2).join(" "), kw[0]];
+    if (cfg.source === "google") fact = await googleFact(focus || title || kw.slice(0, 3).join(" "), cfg.googleKey, cfg.googleCx, kw).catch(() => null);
     if (!fact && cfg.source !== "wikipedia") fact = await ddgFact(queries).catch(() => null);
     if (!fact) fact = await wikiFact(queries).catch(() => null);
     return fact;
@@ -228,7 +229,8 @@ async function sendCat(fromTab, msg, pet) {
     tab = all.find(fits);
   }
   if (!fits(tab)) return false;
-  const payload = { visitors: await visitors(pet), title: msg.title, seconds: msg.seconds, tabId: fromTab };
+  const { cfTheme } = await chrome.storage.local.get("cfTheme");
+  const payload = { visitors: await visitors(pet), title: msg.title, seconds: msg.seconds, tabId: fromTab, theme: (cfTheme && cfTheme.theme) || "auto" };
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["visit.js"] });
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: (p) => window.__threadlineVisit && window.__threadlineVisit(p), args: [payload] });
   return true;

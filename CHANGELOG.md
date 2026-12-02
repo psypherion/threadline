@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (December 2026)
+
+- **Token counter:** a pill above the message box with your draft's tokens and the chat's share of the context window (200k, 500k or 1M). Hover for a breakdown of your messages, Claude's replies, tool results, and files and images. Amber at 70%, red at 90%, with a shortcut to fork into a fresh chat.
+- **Light and dark theme:** Auto follows the claude.ai page itself (not just your system setting), or fix it to Light or Dark. Covers the chips, rail, panels, bubbles, visiting cats and the popup.
+- **Facts about this chat:** petting a cat can now tell you about the chat itself, worked out locally: messages, words, reading time, the longest reply, code languages, questions asked, the most-used word and context use. Web facts now rotate through the chat's topics instead of repeating the title.
+- **Fixes:** cats now visit your tab when you switch to another app rather than another Chrome tab; Threadline no longer runs into errors on pages without `matchMedia`.
+- Popup: "Check for updates" link; the Web Store rating link stays hidden until there's a listing.
+
+
 ## 1.0.0 (December 2026)
 
 First public release, installed from GitHub (Load unpacked). A Chrome Web Store listing will follow later.

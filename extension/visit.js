@@ -25,6 +25,9 @@
     .later { background: rgba(255,255,255,.1); color: #f3ecfb; }
     .meow { padding: 6px 11px; border-radius: 12px; white-space: nowrap; font-size: 12.5px; }
     .heart { position: fixed; color: #f08bb0; font-size: 16px; pointer-events: none; animation: up 1.4s ease-out forwards; }
+    .light .bubble { background: rgba(252, 250, 255, .94); color: #241d2e; border-color: rgba(139, 95, 208, .45); box-shadow: 0 10px 28px rgba(70, 45, 110, .2); }
+    .light .bubble .sub { color: #5f5570; }
+    .light .later { background: rgba(70, 45, 110, .08); color: #241d2e; }
     @keyframes up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-44px); opacity: 0; } }
   `;
 
@@ -46,6 +49,16 @@
     const style = document.createElement("style");
     style.textContent = css;
     root.append(style);
+    // Light or dark, as chosen in the popup; "auto" follows the page it visits.
+    let theme = p.theme;
+    if (theme !== "light" && theme !== "dark") {
+      const bg = [document.body, document.documentElement].map((e) => e && getComputedStyle(e).backgroundColor).find((c) => c && !/rgba\([^)]*,\s*0\)|transparent/.test(c));
+      const m = bg && bg.match(/(\d+),\s*(\d+),\s*(\d+)/);
+      theme = m ? ((0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255 < 0.5 ? "dark" : "light") : typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    const wrap = document.createElement("div");
+    if (theme === "light") wrap.className = "light";
+    root.append(wrap);
     document.documentElement.append(host);
 
     const bitmaps = {};
@@ -66,7 +79,7 @@
       c.style.height = `${h}px`;
       c.style.imageRendering = v.smooth ? "auto" : "pixelated";
       el.append(c);
-      root.append(el);
+      wrap.append(el);
       const home = nextRight - w;
       nextRight = home - 12;
       const a = { v, el, c, ctx: c.getContext("2d"), w, h, home, dir: -1, anim: v.idle, start: performance.now(), drawn: "" };
@@ -90,7 +103,7 @@
         hEl.textContent = "♥";
         hEl.style.left = `${a.x + a.w / 2}px`;
         hEl.style.bottom = `${14 + a.h}px`;
-        root.append(hEl);
+        wrap.append(hEl);
         setTimeout(() => hEl.remove(), 1500);
       });
       return a;
@@ -100,7 +113,7 @@
       const b = document.createElement("div");
       b.className = `bubble ${cls || ""}`;
       b.append(node);
-      root.append(b);
+      wrap.append(b);
       const place = () => {
         const bw = b.offsetWidth || 260;
         b.style.left = `${Math.max(8, Math.min(W - bw - 8, a.x + a.w / 2 - bw + 30))}px`;
