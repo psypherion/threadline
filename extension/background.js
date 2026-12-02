@@ -218,8 +218,16 @@ async function visitors(pet) {
 async function sendCat(fromTab, msg, pet) {
   const allowed = await chrome.permissions.contains({ origins: ["<all_urls>"] }).catch(() => false);
   if (!allowed || !chrome.scripting) return false;
-  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-  if (!tab || tab.id === fromTab || !/^https?:/.test(tab.url || "") || /chromewebstore\.google\.com|chrome\.google\.com\/webstore/.test(tab.url)) return false;
+  // Prefer the active tab of whichever window Chrome last focused; if that's
+  // still the Claude tab itself (e.g. you alt-tabbed to another app, not
+  // another Chrome tab or window), fall back to any other window's active tab.
+  const fits = (t) => t && t.id !== fromTab && /^https?:/.test(t.url || "") && !/chromewebstore\.google\.com|chrome\.google\.com\/webstore/.test(t.url);
+  let [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  if (!fits(tab)) {
+    const all = await chrome.tabs.query({ active: true });
+    tab = all.find(fits);
+  }
+  if (!fits(tab)) return false;
   const payload = { visitors: await visitors(pet), title: msg.title, seconds: msg.seconds, tabId: fromTab };
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["visit.js"] });
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: (p) => window.__threadlineVisit && window.__threadlineVisit(p), args: [payload] });
