@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · Threadline</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="fonts.js"></script>
+</head>
+<body>
+  <div class="top"><a class="brand" href="./"><img src="assets/logo.png" alt="">Threadline</a><nav><a href="./">Guide</a><a href="https://github.com/psypherion/threadline">GitHub</a></nav>
+    <div class="fontpick" aria-label="Font"></div></div>
+  <main class="wrap">
+    <section class="doc solo">
+      <div class="text">
+        <h2>Privacy policy</h2>
+        <p><i>Last updated: 2 December 2026</i></p>
+        <p>Threadline is a free, open-source browser extension made by Psypherion. This policy explains what it does with your information. In short: nothing leaves your browser except a few keywords when you ask a pet cat for a fact, and the developer never receives any of your data.</p>
+
+        <h3>What Threadline doesn't do</h3>
+        <ul>
+          <li>It has no servers, accounts, analytics, advertising or tracking.</li>
+          <li>It doesn't sell, share or transfer your data to anyone, and it doesn't use it for anything other than the features below.</li>
+          <li>The developer can't see your chats, settings or activity.</li>
+        </ul>
+
+        <h3>What it works with, and where that stays</h3>
+        <table>
+          <tr><th>Data</th><th>Why</th><th>Where it goes</th></tr>
+          <tr><td>Your claude.ai chats, artifacts and uploads</td><td>To add mode instructions, offer Continue, navigate, fork and export chats</td><td>Read and sent only between your browser and claude.ai, using your own signed-in session, exactly as the site does. Exports are saved to your computer.</td></tr>
+          <tr><td>Settings (modes, pets, switches) and an unfinished fork's progress</td><td>So your choices and an interrupted fork survive a reload</td><td>Stored in your browser (<code>chrome.storage.local</code>). Removed when you uninstall.</td></tr>
+          <tr><td>The chat's title and a few keywords from recent messages</td><td>Only when you pet a cat with "Facts about the chat's topic" switched on</td><td>Sent to DuckDuckGo's Instant Answer API and Wikipedia's API, or to Google's Programmable Search API if you chose Google and entered your own key. The conversation itself is never sent.</td></tr>
+          <tr><td>Your Google API key and search engine ID (optional)</td><td>To use Google for pet facts</td><td>Stored in your browser and sent only to Google's API.</td></tr>
+        </table>
+
+        <h3>Permissions</h3>
+        <ul>
+          <li><b>claude.ai:</b> to run the features on the site.</li>
+          <li><b>Wikipedia, DuckDuckGo, Google APIs:</b> only for the pet facts described above.</li>
+          <li><b>Notifications:</b> for "task done" and Continue notifications.</li>
+          <li><b>Storage:</b> to keep your settings.</li>
+          <li><b>Scripting</b> and the optional <b>access to the sites you visit:</b> only if you switch on "A cat comes to tell me on the tab I'm on". Then, after Claude finishes a long task, Threadline shows the cats on the tab you're looking at, in a sealed box that can't read or change the page. Nothing is read from that page and nothing is sent anywhere. You can switch it off, or remove the permission in Chrome's extension settings, at any time.</li>
+        </ul>
+
+        <h3>Third parties</h3>
+        <p>Pet facts are fetched from DuckDuckGo, Wikipedia (Wikimedia Foundation) or Google, under their own privacy policies. Threadline sends them only the keywords described above.</p>
+
+        <h3>Children</h3>
+        <p>Threadline doesn't knowingly collect information from anyone, including children.</p>
+
+        <h3>Changes and contact</h3>
+        <p>Changes to this policy are published on this page and in the project's GitHub history. Questions: <a href="mailto:sayan84c@gmail.com">sayan84c@gmail.com</a> or <a href="https://github.com/psypherion/threadline/issues">GitHub issues</a>.</p>
+        <p class="note">Threadline is an independent project, not made, endorsed or supported by Anthropic.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Threadline · <a href="./">Guide</a> · <a href="https://github.com/psypherion/threadline">Source</a></footer>
+</body>
+</html>

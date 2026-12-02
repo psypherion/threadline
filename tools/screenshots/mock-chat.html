@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Photosynthesis, explained - Claude</title>
+  <!-- A plain stand-in chat page, used only to take documentation screenshots.
+       It is not Claude's interface; it just gives Threadline's scripts the hooks they look for. -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: flex; background: #1c1b20; color: #e8e4ee; font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+    aside { width: 250px; background: #16151a; border-right: 1px solid #2a2830; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+    aside .brand { font-weight: 700; font-size: 17px; margin: 0 6px 14px; color: #f0ecf6; }
+    aside .item { padding: 8px 10px; border-radius: 8px; color: #b9b3c4; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    aside .item.on { background: #2a2731; color: #f0ecf6; }
+    aside .label { margin: 14px 10px 4px; font-size: 12px; color: #807a8c; text-transform: uppercase; letter-spacing: .5px; }
+    main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    header { height: 54px; display: flex; align-items: center; padding: 0 28px; border-bottom: 1px solid #26242c; font-weight: 600; color: #ddd8e6; }
+    #scroll { flex: 1; overflow-y: auto; padding: 26px 0 190px; }
+    .col { width: min(760px, 92%); margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    [data-testid="user-message"] { align-self: flex-end; max-width: 78%; background: #2c2933; padding: 11px 16px; border-radius: 16px; color: #efeaf5; }
+    .font-claude-response { color: #ddd8e6; }
+    .font-claude-response p { margin: 0 0 10px; }
+    .font-claude-response code { background: #2a2731; padding: 1px 6px; border-radius: 5px; font-size: 13.5px; }
+    .composer { position: fixed; left: 250px; right: 0; bottom: 0; padding: 0 0 26px; background: linear-gradient(transparent, #1c1b20 30%); }
+    fieldset { width: min(760px, 92%); margin: 0 auto; border: 1px solid #36333d; border-radius: 18px; background: #26242b; padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .ProseMirror { min-height: 26px; outline: none; color: #efeaf5; }
+    .ProseMirror:empty::before { content: "Reply..."; color: #7c7686; }
+    .tools { display: flex; align-items: center; gap: 10px; }
+    .tools button { width: 32px; height: 32px; border-radius: 9px; border: 1px solid #3a3742; background: #2c2a32; color: #cfc9d8; font-size: 18px; }
+    .tools .grow { flex: 1; }
+    .tools .send { background: #ddd6ea; color: #1c1b20; border: 0; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">Chats</div>
+    <div class="label">Recent</div>
+    <div class="item on">Photosynthesis, explained</div>
+    <div class="item">Trip ideas for the long weekend</div>
+    <div class="item">Fixing a flaky unit test</div>
+    <div class="item">Sourdough starter schedule</div>
+    <div class="item">Cover letter draft</div>
+  </aside>
+  <main>
+    <header>Photosynthesis, explained</header>
+    <div id="scroll"><div class="col" id="msgs"></div></div>
+    <div class="composer">
+      <fieldset>
+        <div class="ProseMirror" contenteditable="true"></div>
+        <div class="tools">
+          <button type="button" aria-label="Add files">+</button>
+          <span class="grow"></span>
+          <button type="button" class="send" aria-label="Send message">↑</button>
+        </div>
+      </fieldset>
+    </div>
+  </main>
+  <script src="/tools/screenshots/scene.js"></script>
+</body>
+</html>

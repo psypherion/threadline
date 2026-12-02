@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "Threadline",
+  "short_name": "Threadline",
+  "version": "1.0.0",
+  "description": "A Claude toolkit 4 U: response modes, one-click Continue, chat forking, full export, message navigation and pixel cats.",
+  "author": "Psypherion",
+  "homepage_url": "https://psypherion.github.io/threadline/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Threadline",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "notifications",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://en.wikipedia.org/*",
+    "https://api.duckduckgo.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "lib/api.js",
+        "lib/yield.js",
+        "lib/font.js",
+        "lib/composer.js",
+        "lib/transcript.js",
+        "lib/artifacts.js",
+        "lib/uploads.js",
+        "lib/budget.js",
+        "lib/plan.js",
+        "lib/modes.js",
+        "lib/zip.js",
+        "lib/exporter.js",
+        "lib/petlines.js",
+        "lib/pets.js",
+        "content.js",
+        "continue.js",
+        "modes.js",
+        "nav.js",
+        "pet.js",
+        "taskwatch.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pet/*.png"
+      ],
+      "matches": [
+        "https://claude.ai/*"
+      ]
+    }
+  ]
+}

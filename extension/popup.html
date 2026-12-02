@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Threadline</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="title">
+      <strong id="name">Threadline</strong>
+      <span id="tagline" class="tagline">A Claude toolkit 4 U</span>
+      <span id="ver" class="ver"></span>
+    </div>
+    <span id="status" class="status"></span>
+  </header>
+
+  <section id="here" class="card">
+    <!-- filled by popup.js: this chat's mode and actions, or "Open Claude" -->
+  </section>
+
+  <section id="job" class="card notice" hidden></section>
+
+  <section class="card">
+    <h2>Pet</h2>
+    <label class="switch"><span>Pet mode</span><input type="checkbox" id="p-on"><i></i></label>
+    <div id="pet-opts">
+      <label class="switch"><span>Facts about the chat's topic</span><input type="checkbox" id="p-facts"><i></i></label>
+      <label class="switch"><span>Jokes</span><input type="checkbox" id="p-jokes"><i></i></label>
+      <div class="ms">
+        <button id="p-cats-btn" class="ms-btn" type="button"></button>
+        <div id="p-cats" class="ms-panel" hidden></div>
+      </div>
+      <label class="switch"><span>Cats chat with each other</span><input type="checkbox" id="p-talk"><i></i></label>
+      <div class="row"><span class="grow">Mood</span>
+        <select id="p-mood" class="small">
+          <option value="random">Changes at random</option>
+          <option value="lazy">Lazy</option>
+          <option value="playful">Playful (chases the cursor)</option>
+          <option value="curious">Curious (watches Claude write)</option>
+        </select>
+      </div>
+      <div class="row"><span class="grow">Facts from</span>
+        <select id="p-source" class="small">
+          <option value="web">The web (no setup)</option>
+          <option value="wikipedia">Wikipedia only</option>
+          <option value="google">Google (your API key)</option>
+        </select>
+      </div>
+      <div id="p-google" hidden>
+        <input id="p-key" type="password" placeholder="Google API key" autocomplete="off">
+        <input id="p-cx" type="text" placeholder="Search engine ID (cx)" autocomplete="off">
+        <p class="hint">Uses Google's Programmable Search API (free for 100 searches a day). Create the engine at programmablesearchengine.google.com and the key in Google Cloud Console.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>When Claude finishes</h2>
+    <label class="switch"><span>Notify me when a long task is done</span><input type="checkbox" id="t-notify"><i></i></label>
+    <label class="switch"><span>A cat comes to tell me on the tab I'm on</span><input type="checkbox" id="t-visit"><i></i></label>
+    <div class="row"><span class="grow">Long task means</span>
+      <select id="t-min" class="small">
+        <option value="10">over 10 seconds</option><option value="20">over 20 seconds</option>
+        <option value="60">over 1 minute</option><option value="120">over 2 minutes</option>
+      </select>
+    </div>
+    <p class="hint" id="t-hint">Only while you're on another tab or window. For a cat to visit other sites, Chrome asks once for permission to show it on the pages you visit.</p>
+  </section>
+
+  <section class="card">
+    <h2>Continue helper</h2>
+    <label class="switch"><span>Offer Continue when Claude asks</span><input type="checkbox" id="c-on"><i></i></label>
+    <label class="switch"><span>Notify me on other tabs</span><input type="checkbox" id="c-notify"><i></i></label>
+  </section>
+
+  <section class="card">
+    <h2>Navigation</h2>
+    <label class="switch"><span>Jump buttons beside the chat</span><input type="checkbox" id="n-on"><i></i></label>
+    <p class="hint">Option/Alt + arrow up or down moves between messages. Add Shift for the top and bottom. Option/Alt + J opens the list.</p>
+  </section>
+
+  <section class="card">
+    <h2>Look</h2>
+    <div class="row"><span class="grow">Font</span>
+      <select id="f-font" class="small">
+        <option value="normal">Normal</option>
+        <option value="times">Times New Roman</option>
+        <option value="typewriter">Typewriter</option>
+      </select>
+    </div>
+    <label class="switch"><span>Use it for the chat text too</span><input type="checkbox" id="f-chat"><i></i></label>
+  </section>
+
+  <section class="card coffee">
+    <h2>Buy me a coffee</h2>
+    <p class="hint">Threadline is free and open source. If it saves you time, a small tip keeps it going.</p>
+    <div class="row">
+      <button id="donate" class="btn primary">☕ Donate</button>
+      <button id="upi" class="btn" title="Copy the UPI ID">Copy UPI ID</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Help and feedback</h2>
+    <div class="links">
+      <button id="docs" class="link">How to use Threadline</button>
+      <button id="feature" class="link">Request a feature</button>
+      <button id="bug" class="link">Report a problem</button>
+      <button id="contact" class="link">Email the developer</button>
+      <button id="source" class="link">Source code on GitHub</button>
+      <button id="rate" class="link">Rate it on the Chrome Web Store</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="about">
+      <span>Free and open source (MIT) · by <a id="dev" href="#">Psypherion</a></span>
+      <span class="privacy">Runs on claude.ai. Nothing is collected. With pet facts on, petting a cat sends the chat's title and a few keywords (never the conversation) to DuckDuckGo and Wikipedia, or Google if you chose it.</span>
+    </div>
+    <div class="row">
+      <button id="privacy" class="link small">Privacy</button>
+      <button id="uninstall" class="link small danger">Uninstall</button>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="lib/pets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

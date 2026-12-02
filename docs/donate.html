@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Threadline</title>
+  <meta name="description" content="Threadline is free and open source. If it saves you time, you can buy the developer a coffee.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="fonts.js"></script>
+  <style>
+    .donate { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; }
+    .qr { width: 100%; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.5); background: #fff; }
+    .upi { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
+    .upi code { font-size: 15px; padding: 8px 12px; }
+    .amounts { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .amounts a { min-width: 92px; justify-content: center; }
+    .copied { color: var(--on); font-size: 13px; visibility: hidden; }
+    .copied.show { visibility: visible; }
+    .intl a[hidden] { display: none; }
+    @media (max-width: 860px) { .donate { grid-template-columns: 1fr; } .qr { max-width: 320px; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="brand" href="./"><img src="assets/logo.png" alt="">Threadline</a>
+    <nav><a href="./">Guide</a><a href="https://github.com/psypherion/threadline">GitHub</a></nav>
+    <div class="fontpick" aria-label="Font"></div>
+  </div>
+  <main class="wrap" style="padding-top: 56px;">
+    <h1 style="font-size: 44px; margin: 0 0 8px;">Buy me a coffee ☕</h1>
+    <p style="color: var(--soft); font-size: 18px; max-width: 680px; margin: 0 0 36px;">Threadline is free and open source, and it always will be. If it saves you time, a small tip helps keep it maintained and growing. Thank you!</p>
+
+    <div class="donate">
+      <img class="qr" src="assets/upi-qr.png" alt="UPI QR code for paying Sayan Sarkar">
+      <div>
+        <h2 style="margin: 0;">From India: UPI</h2>
+        <p style="color: var(--soft);">Scan the code with any UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank's app), or pay to this UPI ID:</p>
+        <div class="upi">
+          <code id="upi">delirious.physicist@oksbi</code>
+          <button class="btn" id="copy" type="button">Copy</button>
+          <span class="copied" id="copied">Copied</span>
+        </div>
+        <p style="color: var(--muted); font-size: 14px; margin: 0;">Payee name: Sayan Sarkar</p>
+
+        <h3 style="margin-top: 26px;">On your phone? Tap an amount</h3>
+        <div class="amounts">
+          <a class="btn" href="upi://pay?pa=delirious.physicist@oksbi&pn=Sayan%20Sarkar&cu=INR&am=69&tn=Threadline%20coffee">₹69</a>
+          <a class="btn primary" href="upi://pay?pa=delirious.physicist@oksbi&pn=Sayan%20Sarkar&cu=INR&am=99&tn=Threadline%20coffee">₹99</a>
+          <a class="btn" href="upi://pay?pa=delirious.physicist@oksbi&pn=Sayan%20Sarkar&cu=INR&am=199&tn=Threadline%20coffee">₹199</a>
+          <a class="btn" href="upi://pay?pa=delirious.physicist@oksbi&pn=Sayan%20Sarkar&cu=INR&tn=Threadline%20coffee">Any amount</a>
+        </div>
+        <p style="color: var(--muted); font-size: 14px;">These open your UPI app on a phone. On a computer, scan the code instead.</p>
+
+        <h2 style="margin-top: 34px;">From anywhere else</h2>
+        <p style="color: var(--soft);">Outside India, you can sponsor me on GitHub, once or monthly, with a card.</p>
+        <div class="buttons" style="margin-top: 10px;">
+          <a class="btn primary" href="https://github.com/sponsors/psypherion">♥ GitHub Sponsors</a>
+        </div>
+
+        <h2 style="margin-top: 34px;">Other ways to help</h2>
+        <ul style="color: var(--soft);">
+          <li>Star the project on <a href="https://github.com/psypherion/threadline">GitHub</a>.</li>
+          <li><a href="https://github.com/psypherion/threadline/issues/new?template=bug_report.md">Report problems</a> and <a href="https://github.com/psypherion/threadline/issues/new?template=feature_request.md">suggest features</a>.</li>
+          <li>Rate and review Threadline on the Chrome Web Store.</li>
+        </ul>
+        <p class="note">Donations are optional and unlock nothing: every feature is free for everyone. They go to the developer, Sayan Sarkar (Psypherion), and aren't tax-deductible.</p>
+      </div>
+    </div>
+  </main>
+  <footer>Threadline · <a href="./">Guide</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/psypherion/threadline">Source</a></footer>
+  <script>
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("upi").textContent);
+      } catch (_) {
+        const r = document.createRange();
+        r.selectNodeContents(document.getElementById("upi"));
+        getSelection().removeAllRanges();
+        getSelection().addRange(r);
+        document.execCommand("copy");
+      }
+      const c = document.getElementById("copied");
+      c.classList.add("show");
+      setTimeout(() => c.classList.remove("show"), 1800);
+    });
+  </script>
+</body>
+</html>

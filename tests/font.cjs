@@ -1,0 +1,14 @@
+const {JSDOM}=require("jsdom"),fs=require("fs"),path=require("path");
+const dom=new JSDOM("<html><body></body></html>",{runScripts:"outside-only"});const w=dom.window;
+let store={},ls=[];
+w.chrome={storage:{local:{get:(k,cb)=>cb({[k]:store[k]})},onChanged:{addListener:f=>ls.push(f)}}};
+w.eval("self.CF=self.CF||{};var CF=self.CF;");
+w.eval(fs.readFileSync(path.join(__dirname,"../extension/lib/font.js"),"utf8"));
+const d=w.document.documentElement,fire=v=>{store.cfFont=v;ls.forEach(f=>f({cfFont:{newValue:v}},"local"));};
+const ok=(c,m)=>{if(!c){console.error("FAIL",m);process.exit(1)}};
+ok(!d.dataset.cfFont,"normal default");
+fire({font:"times",chat:false});ok(d.dataset.cfFont==="times"&&!("cfFontChat" in d.dataset),"times");
+ok(d.style.getPropertyValue("--cf-font").includes("Times New Roman"),"stack");
+fire({font:"typewriter",chat:true});ok(d.dataset.cfFontChat!==undefined,"chat flag");
+fire({font:"normal",chat:true});ok(!d.dataset.cfFont&&!("cfFontChat" in d.dataset),"reset");
+console.log("font: ok");

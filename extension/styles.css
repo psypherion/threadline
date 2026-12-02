@@ -1,0 +1,200 @@
+.cf-fab {
+  position: fixed; right: 18px; bottom: 96px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 8px 18px 8px 14px; border-radius: 999px;
+  background: rgba(24, 19, 32, 0.62); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); color: #f3ecfb; border: 1px solid rgba(255, 255, 255, 0.14);
+  font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .1px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 20px rgba(0,0,0,.3);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.cf-fab:hover { border-color: #c49bf0; box-shadow: 0 4px 18px rgba(196,155,240,.35); }
+.cf-fab-icon { width: 25px; height: 20px; flex: none; }
+.cf-fab.cf-busy { border-color: #c49bf0; }
+.cf-fab.cf-busy .cf-fab-icon { color: #c49bf0; animation: cf-pulse 1.4s ease-in-out infinite; }
+.cf-fab-label { font-variant-numeric: tabular-nums; }
+@keyframes cf-pulse { 50% { opacity: .45; } }
+.cf-panel {
+  position: fixed; right: 18px; bottom: 140px; z-index: 2147483001; width: 360px; max-height: 70vh; overflow: auto;
+  background: rgba(24, 19, 32, .82); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: #f3ecfb; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; padding: 14px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 40px rgba(0,0,0,.45);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cf-panel .cf-x { color: #a99fb8; }
+.cf-panel select, .cf-panel input[type=number], .cf-panel input[type=text] { background: rgba(255,255,255,.06); color: #f3ecfb; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; }
+.cf-panel .cf-btns button { background: rgba(255,255,255,.07); color: #f3ecfb; border: 1px solid rgba(255,255,255,.12); }
+.cf-panel .cf-btns .cf-primary { background: linear-gradient(135deg, #d4acf3, #a77ee8); border-color: rgba(255,255,255,.25); color: #120e17; }
+.cf-panel .cf-btns .cf-small { color: #a99fb8; }
+.cf-panel .cf-status, .cf-panel .cf-tip { color: #a99fb8; }
+.cf-panel .cf-log { background: rgba(0,0,0,.28); color: #d9d0e6; }
+.cf-panel .cf-csettings { border-top-color: rgba(255,255,255,.1); }
+.cf-panel a { color: #c49bf0; }
+.cf-head { display: flex; justify-content: space-between; align-items: center; }
+.cf-x { border: 0; background: none; font-size: 20px; cursor: pointer; color: #666; }
+.cf-panel label { display: flex; flex-direction: column; gap: 4px; }
+.cf-panel label.cf-row { flex-direction: row; align-items: center; gap: 6px; }
+.cf-panel select, .cf-panel input[type=number] { padding: 5px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.cf-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.cf-btns button { padding: 7px 10px; border-radius: 8px; border: 1px solid #ccc; background: #f5f1fa; cursor: pointer; font: inherit; }
+.cf-btns .cf-primary { background: #9b6fd1; border-color: #9b6fd1; color: #fff; font-weight: 600; }
+.cf-btns .cf-small { font-size: 12px; color: #555; }
+.cf-btns button:disabled { opacity: .5; cursor: wait; }
+.cf-status { color: #555; font-size: 12px; }
+.cf-log { margin: 0; max-height: 160px; overflow: auto; background: #f7f4fb; border-radius: 6px; padding: 6px; font: 11px/1.4 ui-monospace, monospace; white-space: pre-wrap; }
+.cf-log:empty { display: none; }
+
+.cf-cbar {
+  position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%); z-index: 40;
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 999px;
+  background: rgba(24, 19, 32, 0.62); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); color: #f3ecfb; border: 1px solid rgba(196, 155, 240, 0.55);
+  font: 500 13.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.cf-cbar-go { border: 0; border-radius: 999px; padding: 7px 14px; background: linear-gradient(135deg, #d4acf3, #a77ee8); color: #120e17; font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+.cf-cbar-text { white-space: nowrap; }
+.cf-cbar-go:hover { background: #d4acf3; }
+.cf-cbar-x { border: 0; background: none; color: #a99fb8; font-size: 18px; cursor: pointer; padding: 0 6px; }
+.cf-csettings { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(128,128,128,.25); }
+.cf-csettings input[type=text] { padding: 5px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.cf-csettings input[type=text] { background: rgba(255,255,255,.06); color: #f3ecfb; border-color: rgba(255,255,255,.12); }
+
+/* ---------- mode chips ---------- */
+.cf-modes {
+  position: fixed; z-index: 40; display: flex; justify-content: flex-end; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 2px; font: 500 12.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cf-modes, .cf-rail, .cf-fab, .cf-cbar { transition: opacity .18s ease; }
+.cf-modes::-webkit-scrollbar { display: none; }
+.cf-chip {
+  flex: none; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: rgba(24, 19, 32, 0.62); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); color: #d9d0e6; border: 1px solid rgba(255, 255, 255, 0.12); font: inherit;
+}
+.cf-chip:hover { border-color: #c49bf0; color: #f3ecfb; }
+.cf-chip.cf-on { background: linear-gradient(135deg, #d4acf3, #a77ee8); border-color: rgba(255,255,255,.25); color: #120e17; font-weight: 600; box-shadow: 0 3px 12px rgba(167, 126, 232, 0.4); }
+.cf-chip-research { border-style: dashed; }
+.cf-chip-add { padding: 6px 10px; }
+.cf-pop {
+  position: fixed; z-index: 2147483002; width: 360px; max-height: 70vh; overflow: auto;
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px;
+  background: rgba(24, 19, 32, 0.72); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); color: #f3ecfb; border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 40px rgba(0,0,0,.45);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cf-pop-head { display: flex; justify-content: space-between; align-items: center; }
+.cf-pop .cf-x { color: #a99fb8; }
+.cf-pop label { display: flex; flex-direction: column; gap: 4px; color: #d9d0e6; }
+.cf-pop label.cf-row { flex-direction: row; align-items: center; gap: 6px; }
+.cf-pop input[type=text], .cf-pop textarea, .cf-pop select option { background: #1c1723; }
+.cf-pop select {
+  padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #f3ecfb; font: inherit; resize: vertical;
+}
+.cf-pop .cf-act { padding: 8px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); color: #f3ecfb; cursor: pointer; font: inherit; }
+.cf-pop .cf-primary { background: linear-gradient(135deg, #d4acf3, #a77ee8); border-color: rgba(255,255,255,.25); color: #120e17; font-weight: 600; }
+.cf-pop .cf-small { padding: 4px 8px; font-size: 12px; }
+.cf-tip { font-size: 12px; color: #a99fb8; }
+.cf-mlist { display: flex; flex-direction: column; gap: 6px; }
+.cf-mrow { display: flex; justify-content: space-between; align-items: center; }
+.cf-toast {
+  position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 2147483003;
+  padding: 9px 14px; border-radius: 12px; background: rgba(24, 19, 32, 0.62); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); color: #f3ecfb; border: 1px solid rgba(255,255,255,.13);
+  font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.cf-pop input[type=checkbox], .cf-panel input[type=checkbox] { accent-color: #c49bf0; }
+
+/* research form */
+.cf-field { display: flex; flex-direction: column; gap: 4px; color: #d9d0e6; }
+.cf-flabel { font-size: 12.5px; }
+.cf-yrow { display: flex; align-items: center; gap: 8px; }
+.cf-yrow select { flex: 1; }
+.cf-ms { display: flex; flex-direction: column; gap: 6px; }
+.cf-ms-btn {
+  text-align: left; padding: 7px 28px 7px 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #f3ecfb;
+  font: inherit; cursor: pointer; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cf-ms-btn::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #a99fb8; }
+.cf-ms-panel { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(0,0,0,.25); }
+.cf-ms-panel[hidden] { display: none; }
+.cf-ms-list { max-height: 190px; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.cf-ms-group { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #8b80a0; margin: 6px 0 2px; }
+.cf-ms-item { color: #f3ecfb; padding: 2px 0; cursor: pointer; }
+.cf-pop .cf-btns { display: flex; gap: 8px; }
+.cf-chip.cf-next { border-color: #c49bf0; }
+
+/* Rounded dropdowns: drop the browser's square native look, draw our own arrow */
+.cf-pop select, .cf-panel select {
+  -webkit-appearance: none; appearance: none; border-radius: 12px !important;
+  padding-right: 34px !important; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23c49bf0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important;
+  background-position: right 13px center !important; background-size: 12px 8px !important;
+}
+.cf-pop select { background-color: rgba(255,255,255,.06); }
+
+/* ---------- navigation rail ---------- */
+.cf-rail {
+  position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 999px;
+  background: rgba(24, 19, 32, 0.62); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 20px rgba(0,0,0,.3);
+  opacity: .55; transition: opacity .2s;
+}
+.cf-rail:hover { opacity: 1; }
+.cf-rail-btn { width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: #d9d0e6; cursor: pointer; display: grid; place-items: center; }
+.cf-rail-btn:hover { background: rgba(196, 155, 240, 0.22); color: #f3ecfb; }
+.cf-rail-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cf-rail-btn svg circle { fill: currentColor; stroke: none; }
+.cf-rail-count { font: 600 10px/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: #a99fb8; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.cf-outline {
+  position: fixed; right: 62px; top: 50%; transform: translateY(-50%); z-index: 2147483002; width: 380px; max-height: 70vh;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px;
+  background: rgba(24, 19, 32, 0.78); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13); color: #f3ecfb; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 40px rgba(0,0,0,.45);
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cf-outline-head { display: flex; gap: 8px; align-items: center; }
+.cf-outline-head input { flex: 1; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #f3ecfb; font: inherit; outline: none; }
+.cf-outline-head input:focus { border-color: rgba(196,155,240,.6); }
+.cf-outline .cf-x { border: 0; background: none; color: #a99fb8; font-size: 20px; cursor: pointer; }
+.cf-outline-list { overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.cf-orow { display: grid; grid-template-columns: 28px 52px 1fr; gap: 6px; align-items: baseline; text-align: left; padding: 7px 8px; border-radius: 9px; border: 0; background: none; color: #d9d0e6; font: inherit; cursor: pointer; }
+.cf-orow:hover { background: rgba(255,255,255,.07); }
+.cf-orow.cf-cur { background: rgba(196, 155, 240, 0.18); }
+.cf-onum { color: #776d88; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+.cf-owho { font-weight: 600; font-size: 12px; color: #c49bf0; }
+.cf-you .cf-owho { color: #a99fb8; }
+.cf-otext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-hl { outline: 2px solid rgba(196, 155, 240, 0.75); outline-offset: 6px; border-radius: 10px; transition: outline-color 1s; }
+
+/* ---------- pet ---------- */
+.cf-pet { position: fixed; z-index: 39; transition: opacity .35s; width: 64px; height: 64px; cursor: grab; touch-action: none; user-select: none; }
+.cf-pet:active { cursor: grabbing; }
+.cf-pet-canvas { width: 64px; height: 64px; image-rendering: pixelated; display: block; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.cf-zzz { position: absolute; right: -6px; top: -6px; font: 700 12px/1 system-ui, sans-serif; color: #c49bf0; letter-spacing: 2px; animation: cf-float 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes cf-float { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+.cf-heart { position: fixed; z-index: 39; color: #f08bb0; font-size: 16px; pointer-events: none; animation: cf-heart 1.5s ease-out forwards; }
+@keyframes cf-heart { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-46px) scale(1.15); opacity: 0; } }
+.cf-bubble {
+  position: fixed; z-index: 41; max-width: 290px; padding: 10px 30px 10px 12px; border-radius: 14px;
+  background: rgba(24, 19, 32, 0.8); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(196, 155, 240, 0.45); color: #f3ecfb; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; gap: 6px;
+}
+.cf-bubble a { color: #c49bf0; font-size: 12px; text-decoration: none; }
+.cf-bubble a:hover { text-decoration: underline; }
+.cf-bubble-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: #a99fb8; font-size: 16px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cf-zzz, .cf-heart { animation: none; } }
+
+.cf-bubble.cf-meow { padding: 6px 11px; border-radius: 12px 12px 12px 4px; font-size: 12.5px; white-space: nowrap; max-width: none; border-color: rgba(255,255,255,.18); }
+
+/* While one of Claude's own menus, pickers or dialogs is open, step out of its way. */
+body.cf-yield .cf-modes, body.cf-yield .cf-rail, body.cf-yield .cf-fab, body.cf-yield .cf-cbar { opacity: 0 !important; pointer-events: none !important; }
+body.cf-yield .cf-pet, body.cf-yield .cf-heart, body.cf-yield .cf-bubble { z-index: 1 !important; }
+.cf-pet.cf-fading { opacity: 0; }
+
+/* ---------- font choice (Normal, Times New Roman, Typewriter) ---------- */
+html[data-cf-font] :is(.cf-fab, .cf-panel, .cf-cbar, .cf-modes, .cf-pop, .cf-toast, .cf-rail, .cf-outline, .cf-bubble, .cf-zzz),
+html[data-cf-font] :is(.cf-fab, .cf-panel, .cf-cbar, .cf-modes, .cf-pop, .cf-toast, .cf-rail, .cf-outline, .cf-bubble) :not(.cf-log):not(code) {
+  font-family: var(--cf-font) !important;
+}
+/* ...and the chat itself, if chosen. Code keeps its monospace font. */
+html[data-cf-font-chat] :is(.font-claude-response, .font-claude-message, [data-testid="user-message"], .font-user-message, .ProseMirror),
+html[data-cf-font-chat] :is(.font-claude-response, .font-claude-message, [data-testid="user-message"], .font-user-message, .ProseMirror) :not(code):not(pre):not(pre *):not(kbd) {
+  font-family: var(--cf-font) !important;
+}

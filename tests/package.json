@@ -1,0 +1,11 @@
+{
+  "name": "threadline-tests",
+  "private": true,
+  "description": "Runs Threadline's real scripts in simulated pages (jsdom) with fake claude.ai responses.",
+  "scripts": {
+    "test": "node run.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
